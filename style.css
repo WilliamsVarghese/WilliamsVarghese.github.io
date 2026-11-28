@@ -87,5 +87,31 @@ footer { border-top:1px solid; padding:1rem 0 }
   .motion-control { display:inline-flex; gap:.35rem; align-items:center; margin-left:1rem; font-size:.85rem; cursor:pointer }
 }
 
-.project-preview { display:block }
-.project-preview img { display:block; width:100%; height:auto; border-radius:.4rem; margin-bottom:.65rem }
+.project-preview {
+  position:relative;
+  display:block;
+  overflow:hidden;
+  border-radius:.4rem;
+  margin-bottom:.65rem;
+}
+.project-preview img { display:block; width:100%; height:auto }
+.project-preview::after {
+  content:"View on GitHub";
+  position:absolute;
+  bottom:.5rem;
+  right:.5rem;
+  padding:.3rem .65rem;
+  border:1px solid #aaa;
+  border-radius:2rem;
+  background:#171717;
+  color:white;
+  font-size:.875rem;
+  font-weight:600;
+}
+.project-preview:is(:hover,:focus-visible,:active)::after { background:white; color:#171717 }
+@media (prefers-reduced-motion:no-preference) {
+  .project-preview { transition:transform .16s ease-out }
+  .project-preview img { transition:transform .25s ease-out }
+  .project-preview:is(:hover,:focus-visible) img { transform:scale(1.035) }
+  .project-preview:active { transform:scale(.975); transition-duration:.07s }
+}
