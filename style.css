@@ -35,7 +35,8 @@ section:not(.hero) p { max-width:60ch; line-height:1.7; margin-bottom:1rem }
 section:not(.hero) strong { font-size:1.45rem }
 .tags { display:grid; grid-template-columns:repeat(2,1fr); padding:0; list-style:none; gap:1rem }
 .tags li { border-bottom:1px solid #ccc; padding-bottom:.75rem }
-.empty { border-left:3px solid #bb511b; padding-left:1rem }
+.project h3 { margin:0 0 .65rem; font-size:1.45rem }
+.project { border-left:3px solid #bb511b; padding-left:1rem }
 .social { align-self:start; font-size:1.2rem }
 footer { border-top:1px solid; padding:1rem 0 }
 @media(max-width:650px) {
