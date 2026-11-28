@@ -36,7 +36,10 @@ section:not(.hero) strong { font-size:1.45rem }
 .tags { display:grid; grid-template-columns:repeat(2,1fr); padding:0; list-style:none; gap:1rem }
 .tags li { border-bottom:1px solid #ccc; padding-bottom:.75rem }
 .project h3 { margin:0 0 .65rem; font-size:1.45rem }
-.project { border-left:3px solid #bb511b; padding-left:1rem }
+#projects { grid-template-columns:1fr }
+.project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:clamp(1rem,2vw,2rem); max-width:68rem }
+.project-slot { display:grid; place-items:center; aspect-ratio:1920 / 920; border:1px dashed #c5c5c5; border-radius:.4rem; background:#fafafa; color:#666 }
+@media (max-width:650px) { .project-grid { grid-template-columns:minmax(0,1fr); max-width:22rem; width:100% } }
 .social { align-self:start; font-size:1.2rem }
 footer { border-top:1px solid; padding:1rem 0 }
 @media(max-width:650px) {
