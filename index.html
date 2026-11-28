@@ -3,16 +3,17 @@
 <body><a class="skip" href="#home">Skip to content</a>
 <header><nav aria-label="Main navigation"><a class="brand" href="#home" aria-label="Williams Varghese, home">wv<span>.</span></a><div class="links"><a href="#about">About</a><a href="#interests">Interests</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav></header>
 <main><section id="home" class="hero">
+  <canvas class="cursor-dust" aria-hidden="true"></canvas>
   <p class="greeting">Hi, I’m <strong>Williams Varghese.</strong></p>
   <div class="cover">
-    <h1><span>Software</span><span>Developer.</span></h1>
+    <h1 aria-label="Software Developer"><span>Software</span><span>Developer.</span></h1>
     <img class="portrait" src="portrait.png" width="500" height="500" alt="Williams Varghese in profile" fetchpriority="high">
     <div class="tracing" aria-hidden="true"><span>Software</span><span>Developer.</span></div>
   </div>
   <p class="role">Aspiring Software Developer</p>
   <div class="actions"><a href="#projects">View Projects</a><a href="#contact">Contact Me</a></div>
   <a class="cue" href="#about">Scroll to explore</a>
-  <label class="motion-control"><input type="checkbox" id="pause-motion"> Pause portrait animation</label>
+  <label class="motion-control"><input type="checkbox" id="pause-motion"> Pause hero animations</label>
 </section>
 <section id="about"><h2>About me</h2><div><p>I’m a third-year B.Tech Computer Science Engineering student at Sahrdaya College of Engineering &amp; Technology, passionate about technology, software development, and exploring innovative solutions to real-world problems.</p><p>I enjoy learning new technologies, experimenting with different areas of computer science, and turning ideas into practical applications. My interests include software development, artificial intelligence, machine learning, cybersecurity, web development, and mobile application development.</p><p>I’m currently strengthening my technical foundation through academic coursework, personal projects, and hands-on learning.</p></div></section>
 <section id="interests"><h2>Interests</h2><ul class="tags"><li>Software development</li><li>Artificial intelligence</li><li>Machine learning</li><li>Cybersecurity</li><li>Web development</li><li>Mobile application development</li></ul></section>
@@ -53,4 +54,5 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll("main > section:not(.hero)").forEach(section => observer.observe(section));
 }
 </script>
+<script src="hero-motion.js"></script>
 </body></html>
