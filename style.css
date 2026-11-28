@@ -40,7 +40,28 @@ section:not(.hero) strong { font-size:1.45rem }
 .project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:clamp(1rem,2vw,2rem); max-width:68rem }
 .project-slot { display:grid; place-items:center; aspect-ratio:1920 / 920; border:1px dashed #c5c5c5; border-radius:.4rem; background:#fafafa; color:#666 }
 @media (max-width:650px) { .project-grid { grid-template-columns:minmax(0,1fr); max-width:22rem; width:100% } }
-.social { align-self:start; font-size:1.2rem }
+@keyframes section-slide {
+  from { opacity:.25; translate:0 1.8rem }
+  to { opacity:1; translate:0 0 }
+}
+#contact {
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:2rem;
+  padding:clamp(1.5rem,5vw,5rem);
+  margin-bottom:2rem;
+  background:#191918;
+  color:#fffaf3;
+  border-radius:1rem;
+}
+#contact h2 { font-size:clamp(3.2rem,7vw,7rem); margin-bottom:1.5rem }
+#contact h2 span { color:#ffa66e }
+.contact-email { color:#ffc39b; font-size:clamp(1rem,2vw,1.65rem); overflow-wrap:anywhere }
+#contact a:focus-visible { outline-color:#ffc39b }
+.social { gap:.5rem }
+.social a { padding:.55rem .95rem; border:1px solid #88847e; border-radius:2rem; text-decoration:none }
+.social a:is(:hover,:focus-visible) { color:#191918; background:#ffc39b }
+@media(max-width:800px) { #contact { grid-template-columns:1fr } }
 footer { border-top:1px solid; padding:1rem 0 }
 @media(max-width:650px) {
  nav { gap:.35rem } .links { font-size:.88rem }
@@ -67,14 +88,9 @@ footer { border-top:1px solid; padding:1rem 0 }
   .cue { animation-delay:.65s }
   .actions a { transition:translate .18s ease }
   .actions a:is(:hover,:focus-visible) { translate:0 -2px }
-  @supports (animation-timeline:view()) {
-    section:not(.hero) > * {
-      animation:rise-in linear both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 75%;
-    }
-    section:target > *,section:focus-within > * { animation:none }
-  }
+  .in-view > * { animation:section-slide .55s cubic-bezier(.2,.7,.2,1) backwards }
+  .in-view > :nth-child(2) { animation-delay:.08s }
+  .in-view:focus-within > * { animation:none }
 }
 @media(prefers-reduced-motion:reduce) { :root { scroll-behavior:auto } }
 
