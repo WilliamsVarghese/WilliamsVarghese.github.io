@@ -29,8 +29,8 @@ function scramble(step = 0) {
     for (const spans of layers) spans[row].textContent = text;
   });
   timer = step < Math.max(...words.map(word => word.length))
-    ? setTimeout(() => scramble(step + 1), 65)
-    : setTimeout(scramble, 6500);
+    ? setTimeout(() => scramble(step + 1), 220)
+    : setTimeout(scramble, 10000);
 }
 
 function draw(now) {
@@ -84,7 +84,7 @@ function syncMotion() {
   lastPoint = null;
   ctx?.clearRect(0, 0, canvas.width, canvas.height);
   for (const spans of layers) spans.forEach((span, i) => { span.textContent = words[i]; });
-  if (enabled()) timer = setTimeout(scramble, 1200);
+  if (enabled()) timer = setTimeout(scramble, 2500);
 }
 pause.addEventListener("change", syncMotion);
 reduced.addEventListener("change", syncMotion);
