@@ -2,7 +2,6 @@ const hero = document.querySelector(".hero");
 const cover = hero.querySelector(".cover");
 const canvas = hero.querySelector(".cursor-dust");
 const ctx = canvas.getContext("2d");
-const pause = document.querySelector("#pause-motion");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(any-pointer: fine)");
 const layers = [...cover.querySelectorAll("h1, .tracing")].map(layer => [...layer.children]);
@@ -14,7 +13,7 @@ let lastPoint;
 let visible = true;
 
 function enabled() {
-  return visible && !document.hidden && !pause.checked && !reduced.matches;
+  return visible && !document.hidden && !reduced.matches;
 }
 
 function scramble(step = 0) {
@@ -86,7 +85,6 @@ function syncMotion() {
   for (const spans of layers) spans.forEach((span, i) => { span.textContent = words[i]; });
   if (enabled()) timer = setTimeout(scramble, 2500);
 }
-pause.addEventListener("change", syncMotion);
 reduced.addEventListener("change", syncMotion);
 document.addEventListener("visibilitychange", syncMotion);
 if ("IntersectionObserver" in window) {
